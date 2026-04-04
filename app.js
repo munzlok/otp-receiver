@@ -19,11 +19,18 @@ function extractOTP(message) {
 
 // Webhook
 app.post("/webhook", (req, res) => {
+  console.log("BODY:", req.body);
+
   const data = req.body.data;
+
+  if (!data) {
+    console.log("No data field");
+    return res.sendStatus(200);
+  }
 
   if (data.type === "sms") {
     const message = data.message || "";
-    const phone = data.to;
+    const phone = "+61423171919";
 
     const otp = extractOTP(message);
     const now = new Date().toLocaleString();
@@ -62,5 +69,4 @@ app.get("/phone/:number", (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log("Server running"));
-
 
