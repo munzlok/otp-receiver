@@ -9,11 +9,17 @@ const otpStore = {};
 
 // Extract OTP
 
+
 function extractOTP(message) {
   if (!message) return null;
 
-  const match = message.match(/\b\d{4,6}\b/); // only numbers
-  return match ? match[0] : null;
+  // match 123456 OR 123-456
+  const match = message.match(/\b\d{3}-?\d{3}\b/);
+
+  if (!match) return null;
+
+  // remove dash if exists
+  return match[0].replace("-", "");
 }
 
 // Webhook
