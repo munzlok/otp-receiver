@@ -8,13 +8,11 @@ app.use(bodyParser.json());
 const otpStore = {};
 
 // Extract OTP
+
 function extractOTP(message) {
   if (!message) return null;
 
-  let match = message.match(/(?:otp|code|verification)[^\w]*([A-Z0-9]{4,})/i);
-  if (match) return match[1];
-
-  match = message.match(/\b[A-Z0-9]+(?:-[A-Z0-9]+)*\b/i);
+  const match = message.match(/\b\d{4,6}\b/); // only numbers
   return match ? match[0] : null;
 }
 
