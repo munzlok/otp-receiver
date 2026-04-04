@@ -20,14 +20,10 @@ function extractOTP(message) {
 
 // Webhook
 app.post("/webhook", (req, res) => {
+  console.log("WEBHOOK HIT");
   console.log("BODY:", req.body);
 
-  const data = req.body.data;
-
-  if (!data) {
-    console.log("No data field");
-    return res.sendStatus(200);
-  }
+  const data = req.body.data || req.body;
 
   if (data.type === "sms") {
     const message = data.message || "";
@@ -37,9 +33,6 @@ app.post("/webhook", (req, res) => {
     const now = new Date().toLocaleString();
 
     if (!otpStore[phone]) otpStore[phone] = {};
-
-    otpStore[phone].previous = otpStore[phone].current;
-    otpStore[phone].previousTime = otpStore[phone].currentTime;
 
     otpStore[phone].current = otp;
     otpStore[phone].currentTime = now;
